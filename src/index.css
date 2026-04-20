@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 13% 10%;
+    --foreground: 0 0% 93%;
+
+    --card: 220 13% 13%;
+    --card-foreground: 0 0% 93%;
+
+    --popover: 220 13% 13%;
+    --popover-foreground: 0 0% 93%;
+
+    --primary: 45 100% 50%;
+    --primary-foreground: 220 13% 10%;
+
+    --secondary: 220 13% 17%;
+    --secondary-foreground: 0 0% 93%;
+
+    --muted: 220 10% 16%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 220 13% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 20%;
+    --input: 220 10% 20%;
+    --ring: 45 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --gold: 45 100% 50%;
+    --gold-light: 45 100% 65%;
+    --gold-dark: 40 90% 40%;
+    --charcoal: 220 13% 10%;
+    --charcoal-light: 220 13% 15%;
+    --surface: 220 13% 14%;
+
+    --sidebar-background: 220 13% 9%;
+    --sidebar-foreground: 0 0% 93%;
+    --sidebar-primary: 45 100% 50%;
+    --sidebar-primary-foreground: 220 13% 10%;
+    --sidebar-accent: 220 13% 17%;
+    --sidebar-accent-foreground: 0 0% 93%;
+    --sidebar-border: 220 10% 20%;
+    --sidebar-ring: 45 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 20px hsl(var(--gold) / 0.25), 0 0 60px hsl(var(--gold) / 0.08);
+  }
+
+  .glow-subtle {
+    box-shadow: 0 0 15px hsl(var(--gold) / 0.15);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-light)));
+  }
+
+  .text-gradient-light {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--gold-light)), hsl(45 80% 75%));
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-dark))) 1;
+  }
+
+  .bg-grid {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.15) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.15) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px hsl(var(--gold) / 0.12);
+  }
+
+  .product-card {
+    @apply bg-card rounded-lg border border-border/40 overflow-hidden transition-all duration-300;
+  }
+
+  .product-card:hover {
+    @apply border-primary/40;
+    box-shadow: 0 8px 25px hsl(var(--gold) / 0.1);
+  }
+
+  .top-bar {
+    @apply bg-primary text-primary-foreground;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+
